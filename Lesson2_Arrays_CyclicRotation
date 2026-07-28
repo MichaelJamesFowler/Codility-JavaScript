@@ -1,0 +1,19 @@
+function solution(A, K) {
+  // if array length = K or K = 0 return array
+  if (A.length == K || K == 0) {
+    return A
+  }
+  // store the last element
+  var lastElement = 0
+  for (var i = 0; i < K; i++) {
+    // set lastElement
+    var lastElement = A[A.length - 1]
+    A.unshift(lastElement) // adds new elements to the beginning of an array
+    A.pop() // removes last element
+  }
+  return A
+}
+
+console.log(solution([3, 8, 9, 7, 6], 3)) // output [9,7,6,3,8]
+console.log(solution([0, 0, 0], 1)) // output [0,0,0]
+console.log(solution([1, 2, 3, 4], 4)) // output [1,2,3,4]

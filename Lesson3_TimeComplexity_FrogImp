@@ -1,0 +1,5 @@
+function solution(X, Y, D) {
+  return Math.ceil((Y - X) / D) // rounds a number up to the nearest integer
+}
+
+console.log(solution(10, 85, 30)) // output 3

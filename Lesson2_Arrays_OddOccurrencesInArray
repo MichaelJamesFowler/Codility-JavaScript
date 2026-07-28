@@ -1,0 +1,15 @@
+function solution(A) {
+  // sort array
+  A.sort((a, b) => a - b)
+  // given number of elements is odd, check and add -1
+  if (A.length % 2 != 0) {
+    A.push(-1)
+  }
+  for (var i = 0; i < A.length; i = i + 2) {
+    if (A[i] != A[i + 1]) {
+      return A[i]
+    }
+  }
+}
+
+console.log(solution([9, 3, 9, 3, 9, 7, 9])) //output 7
