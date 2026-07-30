@@ -1,0 +1,45 @@
+function solution(N, P, Q) {
+  var primes = new Array(N).fill(true)
+  primes[0] = primes[1] = false
+  for (var i = 2; i < Math.sqrt(N); i++) {
+    if (primes[i]) {
+      for (var j = i + i; j <= N; j += i) {
+        primes[j] = false
+      }
+    }
+  }
+
+  primes = primes.reduce((acc, value, index) => {
+    if (value) acc.push(index)
+    return acc
+  }, [])
+
+  const semiPrimes = new Set()
+  for (var i = 0; i < primes.length; i++) {
+    for (var j = 0; j < primes.length; j++) {
+      const semiPrime = primes[i] * primes[j]
+
+      if (semiPrime <= N) {
+        semiPrimes.add(semiPrime)
+      }
+    }
+  }
+
+  const cumSum = [0]
+  for (var i = 0; i <= N; i++) {
+    cumSum.push(cumSum[i])
+
+    if (semiPrimes.has(i + 1)) {
+      cumSum[i + 1]++
+    }
+  }
+
+  const results = []
+  for (var i = 0; i < P.length; i++) {
+    results.push(cumSum[Q[i]] - cumSum[P[i] - 1])
+  }
+
+  return results
+}
+
+console.log(solution(26, [1, 4, 16], [26, 10, 20])) // Output [10,4,0]

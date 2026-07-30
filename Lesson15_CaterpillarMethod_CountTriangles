@@ -1,0 +1,23 @@
+function solution(A) {
+  const N = A.length
+  A.sort((a, b) => a - b)
+  var count = 0
+
+  for (var i = 0; i < N - 2; i++) {
+    var left = i + 1
+    var right = i + 2
+
+    while (left < N - 1) {
+      if (right < N && A[i] + A[left] > A[right]) {
+        right++
+      } else {
+        left++
+        count += right - left
+      }
+    }
+  }
+
+  return count
+}
+
+console.log(solution([10, 2, 5, 1, 8, 12])) // Output 4

@@ -1,7 +1,5 @@
 function solution(A) {
-  // sort array
   A.sort((a, b) => a - b)
-  // given number of elements is odd, check and add -1
   if (A.length % 2 != 0) {
     A.push(-1)
   }

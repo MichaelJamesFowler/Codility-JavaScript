@@ -1,0 +1,18 @@
+function solution(A) {
+  const N = A.length
+  const left = new Array(N).fill(0)
+  const right = new Array(N).fill(0)
+
+  for (var i = 1; i < N - 1; i++) {
+    left[i] = Math.max(0, left[i - 1] + A[i])
+    right[N - 1 - i] = Math.max(0, right[N - i] + A[N - 1 - i])
+  }
+  var maxDoubleSlice = 0
+
+  for (var j = 1; j < N - 1; j++) {
+    maxDoubleSlice = Math.max(maxDoubleSlice, left[j - 1] + right[j + 1])
+  }
+  return maxDoubleSlice
+}
+
+console.log(solution([3, 2, 6, -1, 4, 5, -1, 2])) // Output 17

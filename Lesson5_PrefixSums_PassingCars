@@ -1,0 +1,17 @@
+function solution(A) {
+  var count = 0
+  var zero = 0
+  var len = A.length
+  if (A.len > 100000) return -1
+
+  for (var i = 0; i < len; i++) {
+    if (A[i] == 0) zero++
+    else {
+      count += zero
+      if (count > 1000000000) return -1
+    }
+  }
+  return count
+}
+
+console.log(solution([0, 1, 0, 1, 1])) // output 5

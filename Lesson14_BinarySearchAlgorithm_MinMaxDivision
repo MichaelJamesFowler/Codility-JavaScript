@@ -1,0 +1,35 @@
+function solution(K, M, A) {
+  const N = A.length
+
+  var begin = Math.max(...A)
+  var end = A.reduce((acc, value) => acc + value, 0)
+  var result = 0
+
+  while (begin <= end) {
+    const mid = Math.floor((begin + end) / 2)
+    var currentSum = 0
+    var blocks = 1
+
+    for (var i = 0; i < N; i++) {
+      if (currentSum + A[i] > mid) {
+        blocks++
+        currentSum = A[i]
+        if (blocks > K) {
+          break
+        }
+      } else {
+        currentSum += A[i]
+      }
+    }
+
+    if (blocks > K) {
+      begin = mid + 1
+    } else {
+      result = mid
+      end = mid - 1
+    }
+  }
+  return result
+}
+
+console.log(solution(3, 5, [2, 1, 5, 1, 2, 2, 2])) // Output 6

@@ -1,0 +1,25 @@
+function solution(A, B) {
+  const N = A.length
+  const stack = []
+  var count = 0
+
+  for (var i = 0; i < N; i++) {
+    if (B[i] === 1) {
+      stack.push(A[i])
+    } else {
+      if (stack.length === 0) {
+        count++
+      } else {
+        while (stack.length && stack[stack.length - 1] < A[i]) {
+          stack.pop()
+        }
+        if (stack.length === 0) {
+          count++
+        }
+      }
+    }
+  }
+  return count + stack.length
+}
+
+console.log(solution([4, 3, 2, 1, 5], [0, 1, 0, 0, 0])) // Output 2

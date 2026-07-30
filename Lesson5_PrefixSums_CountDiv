@@ -1,0 +1,15 @@
+function solution(A, B, K) {
+  if (A === B) {
+    if (A % K === 0) {
+      return 1
+    } else {
+      return 0
+    }
+  }
+  leftLimit = Math.ceil(A / K)
+  rightLimit = Math.floor(B / K)
+
+  return rightLimit - leftLimit + 1
+}
+
+console.log(solution(6, 11, 2)) // output 3

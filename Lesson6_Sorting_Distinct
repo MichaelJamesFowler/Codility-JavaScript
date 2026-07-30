@@ -1,0 +1,10 @@
+function solution(A) {
+  const distinctSet = new Set()
+  for (let i = 0; i < A.length; i++) {
+    var value = A[i]
+    distinctSet.add(value)
+  }
+  return distinctSet.size
+}
+
+console.log(solution([2, 1, 1, 2, 3, 1])) // Output 3

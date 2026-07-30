@@ -1,27 +1,21 @@
 function solution(N) {
-  var maxGap = 0 // longest binary gap
-  var curMaxGap = 0 // current binary gap
-  var binStr = N.toString(2) // convert number to binary string
-  var index = binStr.length - 1 // index of last character in binary string
+  var maxGap = 0
+  var curMaxGap = 0
+  var binStr = N.toString(2)
+  var index = binStr.length - 1
   for (index; index >= 0; index--) {
-    // loop through string
     if (binStr.charAt(index) != "0") {
-      // set index to the first instance of a ‘1’
-      break // break out of loop
+      break
     }
   }
   for (var i = index - 1; i >= 0; i--) {
-    // set i to index value
     if (binStr.charAt(i) == "0") {
-      // count the number of ‘0’ values
-      curMaxGap = curMaxGap + 1 // increase the curMaxGap by one
+      curMaxGap = curMaxGap + 1
     } else {
-      // if you find a ‘1’
       if (curMaxGap > maxGap) {
-        // compare the curMaxGap to maxGap
         maxGap = curMaxGap
       }
-      curMaxGap = 0 // reset curMaxGap
+      curMaxGap = 0
     }
   }
   return maxGap

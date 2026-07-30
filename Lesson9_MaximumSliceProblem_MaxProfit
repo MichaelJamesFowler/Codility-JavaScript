@@ -1,0 +1,18 @@
+function solution(A) {
+  const N = A.length
+  var maxProfit = 0
+  var minPrice = Number.MAX_SAFE_INTEGER
+
+  for (var i = 0; i < N; i++) {
+    if (A[i] < minPrice) {
+      minPrice = A[i]
+    } else {
+      if (maxProfit < A[i] - minPrice) {
+        maxProfit = A[i] - minPrice
+      }
+    }
+  }
+  return maxProfit
+}
+
+console.log(solution([23171, 21011, 21123, 21366, 21013, 21367])) // Output 356

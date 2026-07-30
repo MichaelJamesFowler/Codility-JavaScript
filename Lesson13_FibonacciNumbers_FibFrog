@@ -1,0 +1,48 @@
+function solution(A) {
+  // [0,0,0,1,1,0,1,0,0,0,0]
+  A.push(1)
+  const N = A.length
+  const fibs = [1, 1]
+  var index = 2
+
+  while (true) {
+    const nextFib = fibs[index - 1] + fibs[index - 2]
+
+    if (nextFib > N) break
+    fibs.push(nextFib)
+    index++
+  }
+
+  const reachable = new Array(N).fill(0)
+  for (var i = 0; i < fibs.length; i++) {
+    if (A[fibs[i] - 1]) {
+      reachable[fibs[i] - 1] = 1
+    }
+  }
+
+  for (var i = 0; i < N; i++) {
+    // N = 12
+
+    if (A[i] && !reachable[i]) {
+      var minJumps = Number.MAX_SAFE_INTEGER
+      for (var j = 0; j < fibs.length; j++) {
+        const prev = i - fibs[j]
+        if (reachable[prev] && minJumps > reachable[prev]) {
+          minJumps = reachable[prev]
+        }
+      }
+
+      if (minJumps !== Number.MAX_SAFE_INTEGER) {
+        reachable[i] = minJumps + 1
+      }
+    }
+  }
+
+  if (reachable[N - 1]) {
+    return reachable[N - 1]
+  } else {
+    return -1
+  }
+}
+
+console.log(solution([0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0])) // Output 3

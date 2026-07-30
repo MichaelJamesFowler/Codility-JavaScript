@@ -1,9 +1,9 @@
 function solution(X, A) {
-  var values = new Set() // Sets cannot contain duplicate values
+  var values = new Set()
   for (var i = 0; i < A.length; i++) {
-    values.add(A[i]) // add array items into set
-    if (values.size == X) return i // values = {1[0], 3[1], 4[3], 2[4], 5[6]} X = 5
-  } // returns 6
+    values.add(A[i])
+    if (values.size == X) return (i = 5)
+  }
   return -1
 }
 

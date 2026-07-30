@@ -1,7 +1,7 @@
 function solution(A) {
   var len = A.length
-  var set = new Set(A) // create new set that cannot contain duplicates
-  var max = Math.max(...A) // returns the highest value (using spread syntax)
+  var set = new Set(A)
+  var max = Math.max(...A)
   if (len == max && len == set.size) {
     return 1
   }

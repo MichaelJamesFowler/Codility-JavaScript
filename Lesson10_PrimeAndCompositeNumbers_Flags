@@ -1,0 +1,32 @@
+function solution(A) {
+  const N = A.length
+  var peakPositions = []
+
+  for (var i = 1; i < N - 1; i++) {
+    if (A[i] > A[i - 1] && A[i] > A[i + 1]) {
+      peakPositions.push(i)
+    }
+  }
+
+  const M = Math.floor(Math.sqrt(N)) + 1
+  var maxFlagCount = 0
+
+  for (var i = 1; i <= M; i++) {
+    var count = 0
+    var lastPosition = -i
+
+    for (var peakPosition of peakPositions) {
+      if (peakPosition >= lastPosition + i) {
+        count++
+        lastPosition = peakPosition
+      }
+      if (count === i) {
+        break
+      }
+      maxFlagCount = Math.max(maxFlagCount, count)
+    }
+    return maxFlagCount
+  }
+}
+
+console.log(solution([1, 5, 3, 4, 3, 4, 1, 2, 3, 4, 6, 2])) // Output 3

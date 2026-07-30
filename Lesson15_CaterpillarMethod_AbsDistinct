@@ -1,0 +1,12 @@
+function solution(A) {
+  const N = A.length
+  const set = new Set()
+
+  for (var i = 0; i < N; i++) {
+    set.add(Math.abs(A[i]))
+  }
+
+  return set.size
+}
+
+console.log(solution([-5, 3, -1, 0, 3, 6])) // Output 5

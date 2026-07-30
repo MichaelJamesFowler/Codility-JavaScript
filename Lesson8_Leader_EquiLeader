@@ -1,0 +1,37 @@
+function solution(A) {
+  const N = A.length
+  const stack = []
+  for (let i = 0; i < N; i++) {
+    if (stack.length === 0 || stack[stack.length - 1] === A[i]) {
+      stack.push(A[i])
+    } else {
+      stack.pop()
+    }
+  }
+
+  const leader = stack.pop()
+  var totalCount = 0
+  for (let i = 0; i < N; i++) {
+    if (A[i] === leader) {
+      totalCount++
+    }
+  }
+
+  var equiCount = 0
+  var leftCount = 0
+  var rightCount = totalCount
+
+  for (var i = 0; i < N; i++) {
+    if (A[i] === leader) {
+      leftCount++
+      rightCount--
+    }
+    if (leftCount >= Math.floor((i + 1) / 2) + 1 && rightCount >= Math.floor((N - 1 - i) / 2) + 1) {
+      equiCount++
+    }
+  }
+
+  return equiCount
+}
+
+console.log(solution([4, 3, 4, 4, 4, 2])) // Output 2
